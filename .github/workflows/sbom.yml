@@ -23,10 +23,12 @@ jobs:
         run: |
           docker run --rm \
             -v /tmp:/tmp \
-            -v "${GITHUB_WORKSPACE}:/app:rw" \
+            -v "${GITHUB_WORKSPACE}:/app:ro" \
             ghcr.io/cdxgen/cdxgen:master \
             -r /app \
-            -o /app/bom.json
+            -o /tmp/bom.json
+
+          cp /tmp/bom.json "${GITHUB_WORKSPACE}/bom.json"
 
       - name: Validate SBOM
         run: |
