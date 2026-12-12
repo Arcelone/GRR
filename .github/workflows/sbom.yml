@@ -1,0 +1,41 @@
+
+name: Generate SBOM
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  generate-sbom:
+    name: Generate CycloneDX SBOM
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout release
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Generate SBOM with cdxgen
+        run: |
+          docker run --rm \
+            -v /tmp:/tmp \
+            -v "${GITHUB_WORKSPACE}:/app:rw" \
+            ghcr.io/cdxgen/cdxgen:master \
+            -r /app \
+            -o /app/bom.json
+
+      - name: Validate SBOM
+        run: |
+          test -s bom.json
+          jq -e '.bomFormat == "CycloneDX"' bom.json > /dev/null
+
+      - name: Attach SBOM to GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          gh release upload "$RELEASE_TAG" bom.json --clobber
