@@ -24,7 +24,7 @@ jobs:
           docker run --rm \
             -v /tmp:/tmp \
             -v "${GITHUB_WORKSPACE}:/app:ro" \
-            ghcr.io/cdxgen/cdxgen:master \
+            ghcr.io/cdxgen/cdxgen:13.9.0 \
             -r /app \
             -o /tmp/bom.json
 
