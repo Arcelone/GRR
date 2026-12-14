@@ -43,7 +43,7 @@ jobs:
           docker run --rm \
             -v "${{ github.workspace }}:/app" \
             -v "$RUNNER_TEMP/out:/out" \
-            ghcr.io/cyclonedx/cdxgen:v11 \
+            ghcr.io/cdxgen/cdxgen:v13 \
             -t php -t js \
             -r /app \
             --required-only \
