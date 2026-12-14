@@ -37,12 +37,17 @@ jobs:
       - name: Install JS production dependencies
         if: hashFiles('**/package-lock.json') != ''
         run: npm ci
+      
+      - name: Prepare SBOM output directory
+        run: |
+          mkdir -p "${{ runner.temp }}/sbom-out"
+          chmod 777 "${{ runner.temp }}/sbom-out"
 
       - name: Generate CycloneDX SBOM with cdxgen
         run: |
           docker run --rm \
             -v "${{ github.workspace }}:/app" \
-            -v "$RUNNER_TEMP/out:/out" \
+            -v "${{ runner.temp }}/sbom-out:/out" \
             ghcr.io/cdxgen/cdxgen:v13 \
             -t php -t js \
             -r /app \
@@ -55,4 +60,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: grr-sbom-cyclonedx
-          path: grr-sbom.cdx.json
+          path: ${{ runner.temp }}/sbom-out/grr-sbom.cdx.json
