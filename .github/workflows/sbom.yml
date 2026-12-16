@@ -15,24 +15,25 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
+        uses: actions/checkout@v7
+        with:
+          ref: 'V4.6.9'
       # Adapter la version PHP selon celle requise par composer.json de GRR
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.5'
           tools: composer:v2
 
       - name: Install PHP production dependencies
-        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+        run: composer install --verbose --no-dev --no-interaction --prefer-dist --optimize-autoloader 
 
       # À conserver uniquement si GRR utilise npm/yarn avec un package.json
       - name: Setup Node.js
         if: hashFiles('**/package.json') != ''
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
 
       - name: Install JS production dependencies
         if: hashFiles('**/package-lock.json') != ''
