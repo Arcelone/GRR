@@ -15,7 +15,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           ref: 'v4.6.9'
       # Adapter la version PHP selon celle requise par composer.json de GRR
@@ -26,12 +26,12 @@ jobs:
           tools: composer:v2
 
       - name: Install PHP production dependencies
-        run: composer install -vvv --no-dev --no-interaction --prefer-dist --optimize-autoloader 
+        run: composer install -vvv --no-dev --prefer-dist --optimize-autoloader 
 
       # À conserver uniquement si GRR utilise npm/yarn avec un package.json
       - name: Setup Node.js
         if: hashFiles('**/package.json') != ''
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '26'
 
@@ -59,7 +59,7 @@ jobs:
             -o /out/grr-sbom.cdx.json
 
       - name: Upload SBOM artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: grr-sbom-cyclonedx
           path: ${{ runner.temp }}/sbom-out/grr-sbom.cdx.json
