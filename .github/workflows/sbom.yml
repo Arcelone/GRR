@@ -17,7 +17,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
-          ref: 'V4.6.9'
+          ref: 'v4.6.9'
       # Adapter la version PHP selon celle requise par composer.json de GRR
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -52,6 +52,7 @@ jobs:
             ghcr.io/cdxgen/cdxgen:v13 \
             -t php -t js \
             -r /app \
+            --no-install-deps
             --required-only \
             --profile generic \
             --fail-on-error \
