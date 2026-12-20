@@ -26,7 +26,14 @@ jobs:
           tools: composer:v2
 
       - name: Install PHP production dependencies
-        run: composer install -vvv --no-dev --prefer-dist --optimize-autoloader 
+        run: |
+          composer install \
+            -vvv \
+            --no-dev \
+            --prefer-dist \
+            --optimize-autoloader \
+            --no-interaction \
+            --progress 2>&1 | tee composer-install.log
 
       # À conserver uniquement si GRR utilise npm/yarn avec un package.json
       - name: Setup Node.js
@@ -63,3 +70,10 @@ jobs:
         with:
           name: grr-sbom-cyclonedx
           path: ${{ runner.temp }}/sbom-out/grr-sbom.cdx.json
+
+      - name: Upload Composer install log
+        uses: actions/upload-artifact@v4
+        with:
+          name: composer-install-log
+          path: composer-install.log
+          retention-days: 7
